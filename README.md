@@ -22,7 +22,9 @@ Build that hybrid identity from scratch: an AD forest on VMs, its users synced t
 | SYNC01 | Joined to the domain, runs the Cloud Sync provisioning agent as a group managed service account |
 | vnet-onprem | 10.10.0.0/16, DNS points at DC01, which forwards other names to Azure DNS, default outbound access on |
 | Bastion Developer | Admin RDP in the browser, so neither VM needs a public IP |
+| Network security groups | The portal's `default-allow-rdp` rule, which allows RDP from any source, is deleted from both VMs' NSGs |
 | Cloud Sync configuration | AD to Microsoft Entra ID sync, scoped to OU=LabUsers, password hash sync on |
+| syncadmin | Cloud-only account with the Hybrid Identity Administrator role, used to install and configure the Cloud Sync agent |
 
 ## Result
 
